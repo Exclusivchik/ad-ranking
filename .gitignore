@@ -1,0 +1,4 @@
+.venv
+data\raw\test.csv.gz
+data\raw\train.csv.gz
+/data/raw/

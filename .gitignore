@@ -1,5 +1,8 @@
-.venv
-data\raw\test.csv.gz
-data\raw\train.csv.gz
+/.venv/
+/.runs/
 /data/raw/
-samples/
+/samples/
+/submissions/
+/explanations/
+__pycache__/
+.ipynb_checkpoints/

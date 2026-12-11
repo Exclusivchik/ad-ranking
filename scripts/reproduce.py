@@ -4,6 +4,8 @@ import argparse
 import gzip
 import os
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -20,10 +22,14 @@ MAIN = (
     "00_eda", "01_baselines", "02_tabular_models", "03_catboost_ranker",
     "04_xgboost_ranker", "05_ranker_blend", "06_text_ranker",
 )
+FOLLOW_UP = (
+    "08_test_patterns", "09_idf_ranker", "11_ranker_ensemble", "12_structure_ensemble",
+)
 TRACKS = {
-    "best": ("06_text_ranker",),
-    "main": MAIN,
-    "all": (*MAIN, "07_weighted_actions", "08_test_patterns"),
+    "main": (*MAIN, *FOLLOW_UP),
+    "all": (*MAIN, "07_weighted_actions", *FOLLOW_UP),
+    "ensemble": ("11_ranker_ensemble",),
+    "structure": ("12_structure_ensemble",),
 }
 
 
@@ -71,7 +77,7 @@ def run_notebook(name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--track", choices=TRACKS, default="best")
+    parser.add_argument("--track", choices=("best", *TRACKS), default="best")
     parser.add_argument("--prepare-only", action="store_true", help="Extract the input CSVs and exit.")
     args = parser.parse_args()
 
@@ -80,6 +86,10 @@ def main():
     except (OSError, EOFError) as error:
         parser.exit(1, f"{error}\n")
     if args.prepare_only:
+        return
+
+    if args.track == "best":
+        subprocess.run([sys.executable, "-m", "scripts.final_ranker"], cwd=ROOT, check=True)
         return
 
     RUNS.mkdir(exist_ok=True)

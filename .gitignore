@@ -4,5 +4,6 @@
 /samples/
 /submissions/
 /explanations/
+/notebooks/10_semantic_reranker.ipynb
 __pycache__/
 .ipynb_checkpoints/
